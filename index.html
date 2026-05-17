@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For My Sister</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+overflow:hidden;
+background:linear-gradient(135deg,#ffb6d5,#ffc9e3,#ffe0ef);
+}
+
+body::before{
+content:'';
+position:absolute;
+width:500px;
+height:500px;
+background:rgba(255,255,255,0.18);
+border-radius:50%;
+filter:blur(120px);
+animation:glow 6s ease-in-out infinite;
+}
+
+@keyframes glow{
+0%,100%{
+transform:scale(1);
+}
+50%{
+transform:scale(1.15);
+}
+}
+
+.phone{
+width:345px;
+height:705px;
+border-radius:48px;
+overflow:hidden;
+position:relative;
+background:#0d0d0d;
+border:8px solid #000;
+box-shadow:
+0 25px 70px rgba(0,0,0,0.4),
+0 0 0 2px rgba(255,255,255,0.04);
+}
+
+.wallpaper{
+position:absolute;
+inset:0;
+background:
+linear-gradient(to bottom,
+rgba(255,182,213,0.25),
+rgba(255,201,227,0.12)
+),
+url('https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?q=80&w=1200&auto=format&fit=crop');
+background-size:cover;
+background-position:center;
+filter:saturate(1.1);
+}
+
+.wallpaper::after{
+content:'';
+position:absolute;
+inset:0;
+background:rgba(0,0,0,0.15);
+backdrop-filter:blur(1px);
+}
+
+.notch{
+position:absolute;
+top:12px;
+left:50%;
+transform:translateX(-50%);
+width:120px;
+height:28px;
+background:#000;
+border-radius:20px;
+z-index:100;
+}
+
+.lock-screen{
+position:absolute;
+inset:0;
+z-index:20;
+display:flex;
+flex-direction:column;
+justify-content:space-between;
+align-items:center;
+padding:70px 20px 40px;
+background:rgba(255,255,255,0.02);
+backdrop-filter:blur(8px);
+transition:1s ease;
+}
+
+.time{
+font-size:5rem;
+font-weight:300;
+color:white;
+margin-top:20px;
+text-shadow:0 0 15px rgba(255,255,255,0.3);
+}
+
+.date{
+font-size:1rem;
+color:white;
+opacity:0.9;
+margin-top:-10px;
+}
+
+.lock-text{
+text-align:center;
+color:white;
+}
+
+.lock-text h1{
+font-size:2rem;
+font-weight:500;
+margin-bottom:10px;
+}
+
+.lock-text p{
+font-size:0.95rem;
+opacity:0.9;
+}
+
+.swipe-container{
+position:relative;
+width:180px;
+height:34px;
+display:flex;
+justify-content:center;
+align-items:center;
+margin-bottom:10px;
+touch-action:none;
+}
+
+.swipe-bar{
+width:140px;
+height:6px;
+border-radius:20px;
+background:rgba(255,255,255,0.9);
+position:absolute;
+bottom:0;
+cursor:grab;
+transition:0.2s;
+box-shadow:0 0 18px rgba(255,255,255,0.35);
+}
+
+.home-screen{
+position:absolute;
+inset:0;
+padding:22px 18px;
+opacity:0;
+pointer-events:none;
+transition:1s ease;
+}
+
+.status-bar{
+display:flex;
+justify-content:space-between;
+color:white;
+font-size:0.9rem;
+padding:0 6px;
+margin-top:8px;
+margin-bottom:20px;
+}
+
+.widgets{
+display:flex;
+flex-direction:column;
+gap:14px;
+margin-bottom:28px;
+}
+
+.photo-widget{
+position:relative;
+width:160px;
+height:170px;
+border-radius:28px;
+overflow:hidden;
+background:rgba(255,255,255,0.15);
+backdrop-filter:blur(12px);
+box-shadow:
+0 10px 25px rgba(0,0,0,0.18),
+inset 0 0 10px rgba(255,255,255,0.08);
+}
+
+.photo-widget img{
+width:100%;
+height:100%;
+object-fit:cover;
+}
+
+.overlay{
+position:absolute;
+inset:0;
+background:linear-gradient(
+to top,
+rgba(0,0,0,0.45),
+transparent
+);
+}
+
+.photo-text{
+position:absolute;
+bottom:14px;
+left:14px;
+color:white;
+font-size:0.9rem;
+font-weight:500;
+text-shadow:0 0 10px rgba(0,0,0,0.4);
+}
+
+.small-widget{
+width:160px;
+padding:16px;
+border-radius:24px;
+background:rgba(255,255,255,0.14);
+backdrop-filter:blur(12px);
+box-shadow:
+0 10px 25px rgba(0,0,0,0.18),
+inset 0 0 10px rgba(255,255,255,0.08);
+color:white;
+}
+
+.small-title{
+font-size:0.8rem;
+opacity:0.7;
+margin-bottom:8px;
+}
+
+.small-sub{
+font-size:0.95rem;
+line-height:1.5;
+}
+
+.apps{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:30px 18px;
+margin-top:10px;
+}
+
+.app{
+display:flex;
+flex-direction:column;
+align-items:center;
+cursor:pointer;
+transition:0.3s;
+}
+
+.app:hover{
+transform:scale(1.08);
+}
+
+.icon{
+width:72px;
+height:72px;
+border-radius:24px;
+background:rgba(255,255,255,0.18);
+backdrop-filter:blur(12px);
+display:flex;
+justify-content:center;
+align-items:center;
+font-size:1.8rem;
+box-shadow:
+0 10px 25px rgba(0,0,0,0.18),
+inset 0 0 10px rgba(255,255,255,0.08);
+}
+
+.label{
+margin-top:8px;
+font-size:0.8rem;
+color:white;
+text-shadow:0 0 10px rgba(0,0,0,0.3);
+}
+
+.popup{
+position:absolute;
+inset:0;
+background:rgba(15,15,15,0.55);
+backdrop-filter:blur(25px);
+z-index:50;
+display:none;
+flex-direction:column;
+padding:35px 22px;
+animation:fade 0.35s ease;
+overflow-y:auto;
+}
+
+@keyframes fade{
+from{
+opacity:0;
+transform:scale(0.95);
+}
+to{
+opacity:1;
+transform:scale(1);
+}
+}
+
+.top{
+display:flex;
+justify-content:space-between;
+align-items:center;
+margin-bottom:25px;
+color:white;
+}
+
+.close{
+border:none;
+padding:10px 14px;
+border-radius:12px;
+background:rgba(255,255,255,0.12);
+color:white;
+cursor:pointer;
+}
+
+.message-box{
+display:flex;
+flex-direction:column;
+gap:15px;
+margin-top:20px;
+padding-bottom:40px;
+}
+
+.msg{
+max-width:80%;
+padding:14px 18px;
+border-radius:18px;
+color:white;
+line-height:1.6;
+animation:slideUp 0.5s ease;
+backdrop-filter:blur(8px);
+}
+
+.her{
+align-self:flex-start;
+background:rgba(255,255,255,0.08);
+}
+
+.me{
+align-self:flex-end;
+background:rgba(255,255,255,0.16);
+}
+
+@keyframes slideUp{
+from{
+opacity:0;
+transform:translateY(20px);
+}
+to{
+opacity:1;
+transform:translateY(0);
+}
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="phone">
+
+<div class="wallpaper"></div>
+
+<div class="notch"></div>
+
+<div class="lock-screen" id="lockScreen">
+
+<div>
+<div class="time">9:41</div>
+<div class="date">For My Sister ♡</div>
+</div>
+
+<div class="lock-text">
+<h1>Hi Sister</h1>
+<p>I made something for you.</p>
+</div>
+
+<div class="swipe-container">
+<div class="swipe-bar" id="swipeBar"></div>
+</div>
+
+</div>
+
+<div class="home-screen" id="homeScreen">
+
+<div class="status-bar">
+<span>9:41</span>
+<span>♡</span>
+</div>
+
+<div class="widgets">
+
+<div class="photo-widget">
+<img src="ht.jpeg">
+<div class="overlay"></div>
+
+<div class="photo-text">
+<p>My Favorite Person ♡</p>
+</div>
+</div>
+
+<div class="small-widget">
+<div class="small-title">Memories</div>
+<div class="small-sub">
+Still my safest person.
+</div>
+</div>
+
+</div>
+
+<div class="apps">
+
+<div class="app" onclick="openApp('messages')">
+<div class="icon">💬</div>
+<div class="label">Messages</div>
+</div>
+
+<div class="app">
+<div class="icon">📸</div>
+<div class="label">Gallery</div>
+</div>
+
+<div class="app">
+<div class="icon">🎵</div>
+<div class="label">Music</div>
+</div>
+
+<div class="app">
+<div class="icon">📝</div>
+<div class="label">Notes</div>
+</div>
+
+<div class="app">
+<div class="icon">🎙</div>
+<div class="label">Voice</div>
+</div>
+
+<div class="app">
+<div class="icon">⭐</div>
+<div class="label">Hidden</div>
+</div>
+
+</div>
+
+</div>
+
+<div class="popup" id="messages">
+
+<div class="top">
+<h2>Sister 💕</h2>
+<button class="close" onclick="closeApp('messages')">Close</button>
+</div>
+
+<div class="message-box">
+
+<div class="msg her">
+Remember when we got lost at the mall 😭
+</div>
+
+<div class="msg me">
+And you blamed ME for it 💀
+</div>
+
+<div class="msg her">
+Because it WAS your fault.
+</div>
+
+<div class="msg me">
+Okay maybe a little 😔
+</div>
+
+<div class="msg her">
+You were literally walking around like Dora the Explorer.
+</div>
+
+<div class="msg me">
+But you still held my hand the whole time.
+</div>
+
+<div class="msg her">
+Obviously.
+</div>
+
+<div class="msg her">
+You’re annoying but still my brother.
+</div>
+
+<div class="msg me">
+Remember that rainy day when the bike broke down?
+</div>
+
+<div class="msg her">
+And we pushed it for like 30 minutes 😭
+</div>
+
+<div class="msg me">
+While you kept singing random songs terribly.
+</div>
+
+<div class="msg her">
+MY SINGING IS GOOD.
+</div>
+
+<div class="msg me">
+That was honestly one of my favorite days.
+</div>
+
+<div class="msg her">
+Mine too.
+</div>
+
+<div class="msg me">
+I miss us being like that.
+</div>
+
+<div class="msg her">
+...
+</div>
+
+<div class="msg me">
+I know I hurt you.
+</div>
+
+<div class="msg me">
+But no fight will ever matter more to me than you do.
+</div>
+
+<div class="msg me">
+You’ll always be my favorite person to annoy.
+</div>
+
+<div class="msg her">
+Idiot.
+</div>
+
+<div class="msg her">
+You better not make me emotional.
+</div>
+
+<div class="msg me">
+Too late.
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<script>
+
+function unlockPhone(){
+document.getElementById('lockScreen').style.opacity='0';
+document.getElementById('lockScreen').style.pointerEvents='none';
+
+document.getElementById('homeScreen').style.opacity='1';
+document.getElementById('homeScreen').style.pointerEvents='all';
+}
+
+function openApp(id){
+document.getElementById(id).style.display='flex';
+}
+
+function closeApp(id){
+document.getElementById(id).style.display='none';
+}
+
+const swipeBar = document.getElementById("swipeBar");
+
+let startY = 0;
+let currentY = 0;
+let dragging = false;
+
+swipeBar.addEventListener("mousedown", startDrag);
+swipeBar.addEventListener("touchstart", startDrag);
+
+function startDrag(e){
+
+dragging = true;
+
+startY = e.touches ? e.touches[0].clientY : e.clientY;
+
+document.addEventListener("mousemove", onDrag);
+document.addEventListener("mouseup", endDrag);
+
+document.addEventListener("touchmove", onDrag);
+document.addEventListener("touchend", endDrag);
+
+}
+
+function onDrag(e){
+
+if(!dragging) return;
+
+currentY = e.touches ? e.touches[0].clientY : e.clientY;
+
+let moveY = startY - currentY;
+
+if(moveY < 0) moveY = 0;
+if(moveY > 120) moveY = 120;
+
+swipeBar.style.transform = `translateY(-${moveY}px)`;
+
+if(moveY > 90){
+
+unlockPhone();
+
+swipeBar.style.transition = "0.4s ease";
+swipeBar.style.opacity = "0";
+
+}
+
+}
+
+function endDrag(){
+
+dragging = false;
+
+swipeBar.style.transition = "0.3s ease";
+swipeBar.style.transform = "translateY(0px)";
+
+document.removeEventListener("mousemove", onDrag);
+document.removeEventListener("mouseup", endDrag);
+
+document.removeEventListener("touchmove", onDrag);
+document.removeEventListener("touchend", endDrag);
+
+}
+
+</script>
+
+</body>
+</html>
